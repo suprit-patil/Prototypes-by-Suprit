@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IHCL FlexiCore - Stakeholder Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ihcl-blue: #1a3e7b;
+            --ihcl-light-blue: #4a7cc2;
+            --ihcl-green: #28a745;
+            --ihcl-red: #dc3545;
+            --ihcl-orange: #fd7e14;
+            --ihcl-gray: #6c757d;
+            --ihcl-light-gray: #f8f9fa;
+            --ihcl-dark: #002855;
+            --ihcl-yellow: #ffcc00;
+            --ihcl-maroon: #6b2b2b;
+            --teal-green: #006D77;
+            --warm-beige: #E9D8A6;
+            --teal-light: #4CA6A6;
+            --teal-dark: #00525A;
+            --beige-light: #F2E8C9;
+            --beige-dark: #D4C59E;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        .login-card {
+            background: #fff;
+            width: 400px;
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .ihcl-logo {
+            font-size: 60px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: #0A2240;
+            margin-bottom: 25px;
+        }
+
+        .login-title {
+            font-size: 14px;
+            color: #0078d7;
+            text-align: left;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #e5e5e5;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .input-group input:focus {
+            border-color: #0078d7;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 2px;
+            border: 1px solid #ccc;
+            background: #f3f3f3;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #e6e6e6;
+        }
+
+        .forgot-password {
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .forgot-password a {
+            font-size: 13px;
+            color: #0078d7;
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: white;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .dashboard-logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff6600;
+        }
+        
+        .dashboard-logo span {
+            color: var(--ihcl-dark);
+        }
+        
+        .main-banner {
+            background: linear-gradient(135deg, var(--ihcl-dark), #0d1b2a);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 4px;
+            margin: 15px;
+            font-size: 22px;
+        }
+        
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 3fr 1.2fr;
+            gap: 15px;
+            margin: 0 15px;
+        }
+        
+        .left-panel {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .card {
+            background: #0d2d4d;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card.yellow {
+            background: var(--ihcl-yellow);
+            color: black;
+            font-weight: bold;
+        }
+        
+        .card.gray {
+            background: #777;
+        }
+        
+        .card.red {
+            background: var(--ihcl-red);
+        }
+        
+        .card.black {
+            background: #222;
+        }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .module {
+            background: #0d2d4d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .module:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .module.gray {
+            background: #888;
+            color: #ddd;
+        }
+        
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .tip-box {
+            background: #f26522;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .tip-box .blue {
+            background: #003366;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .dashboard-map {
+            height: 400px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/3/37/India_adm_location_map.svg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .visitor-cards {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .visitor-card {
+            flex: 1;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        
+        .visitor-card.black { background: #111; }
+        .visitor-card.gray { background: #444; }
+        .visitor-card.red { background: var(--ihcl-red); }
+        
+        /* Stakeholder Management Page */
+        .top-banner {
+            background: var(--teal-green);
+            color: var(--warm-beige);
+            padding: 6px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .stakeholder-header {
+            background: var(--teal-dark);
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stakeholder-header h1 {
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stakeholder-header h1::before {
+            content: "👥";
+            font-size: 20px;
+        }
+        
+        .quick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .quick-links button {
+            background: #fff;
+            border: 1px solid #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--teal-dark);
+        }
+        
+        .quick-links .view-sop {
+            border: 1px solid #fff;
+            background: transparent;
+            color: #fff;
+        }
+        
+        .my-tasks {
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+            position: relative;
+        }
+        
+        .my-tasks::after {
+            content: "3";
+            background: #000;
+            color: #fff;
+            font-size: 12px;
+            border-radius: 50%;
+            padding: 2px 6px;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        .actions {
+            background: var(--teal-light);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .actions h2 {
+            margin: 0 0 15px 0;
+            color: var(--teal-dark);
+        }
+        
+        .actions button {
+            margin: 5px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            background: #fff;
+            color: var(--teal-dark);
+            transition: all 0.3s;
+        }
+        
+        .actions button:hover {
+            background: var(--teal-dark);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 10px;
+            gap: 10px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 220px;
+            background: var(--teal-green);
+            color: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .stat-card h3 {
+            margin: 0;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .number {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .stakeholder-task-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .stakeholder-task-stats div {
+            text-align: center;
+        }
+        
+        .stakeholder-task-stats .number {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: var(--beige-light);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dotted var(--teal-dark);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .form-header h2 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--teal-dark);
+        }
+        
+        .ihcl-logo-small {
+            font-weight: bold;
+            font-size: 28px;
+            color: var(--teal-dark);
+        }
+        
+        .top-buttons {
+            margin-bottom: 15px;
+        }
+        
+        .top-buttons button {
+            background-color: var(--teal-green);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin-right: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .section {
+            border: 1px solid #999;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background: white;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: var(--teal-dark);
+        }
+        
+        .form-group label .required {
+            color: red;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--teal-green);
+            outline: none;
+        }
+        
+        .risk-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .risk-table th, .risk-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            font-size: 13px;
+        }
+        
+        .risk-table th {
+            background: var(--beige-light);
+        }
+        
+        .submit-btn {
+            background-color: var(--teal-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+        }
+        
+        .add-btn {
+            background: white;
+            border: 1px solid var(--teal-dark);
+            padding: 4px 10px;
+            cursor: pointer;
+            margin-left: 5px;
+            color: var(--teal-dark);
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: var(--ihcl-blue);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        .back-button {
+            margin: 15px;
+            cursor: pointer;
+            color: var(--teal-green);
+            font-weight: 600;
+        }
+        
+        .back-button:hover {
+            text-decoration: underline;
+        }
+        
+        /* Form Specific Styles */
+        .workflow-form {
+            display: none;
+        }
+        
+        .workflow-form.active {
+            display: block;
+        }
+        
+        .form-section-title {
+            color: var(--teal-dark);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--teal-green);
+        }
+        
+        .declaration-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .btn-ihcl {
+            background-color: var(--teal-green);
+            color: white;
+        }
+        
+        .btn-ihcl-outline {
+            background-color: white;
+            color: var(--teal-green);
+            border: 1px solid var(--teal-green);
+        }
+        
+        .tracking-card {
+            margin-bottom: 15px;
+            border: 1px solid var(--teal-light);
+            border-radius: 5px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .qr-code {
+            margin: 20px 0;
+            color: var(--teal-dark);
+        }
+        
+        .list-group-item {
+            padding: 8px 15px;
+            border: 1px solid rgba(0,0,0,.125);
+        }
+        
+        .duplicate-check {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .timeline {
+            border-left: 2px solid var(--teal-green);
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--teal-green);
+            left: -26px;
+            top: 5px;
+        }
+        
+        .wizard-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .wizard-step {
+            text-align: center;
+            flex: 1;
+            padding: 10px;
+            background: #f1f1f1;
+            margin: 0 5px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .wizard-step.active {
+            background: var(--teal-green);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-page" class="page active-page">
+        <div class="login-container">
+            <div class="login-card">
+                <!-- IHCL Logo as Text -->
+                <div class="ihcl-logo">IHCL</div>
+
+                <!-- Title -->
+                <div class="login-title">LOGIN</div>
+                <div class="divider"></div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <label>Email or Phone</label>
+                    <input type="text" placeholder="Enter email or Phone">
+                </div>
+
+                <!-- Password -->
+                <div class="input-group password-wrapper">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password">
+                    <span class="toggle" onclick="togglePassword()">👁</span>
+                </div>
+
+                <!-- Login Button -->
+                <button class="login-btn" id="login-btn">Login</button>
+
+                <!-- Forgot Password -->
+                <div class="forgot-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <div class="dashboard-header">
+            <div class="dashboard-logo">FlexiCore <span>DIGITALIZATION</span></div>
+            <div>Quick Links ▼</div>
+        </div>
+
+        <div class="main-banner">
+            Hello,<br>
+            Suprit Patil
+        </div>
+
+        <div class="dashboard-content">
+            <div>
+                <div class="visitor-cards">
+                    <div class="visitor-card black">5</div>
+                    <div class="visitor-card gray">7</div>
+                    <div class="visitor-card red">7</div>
+                </div>
+
+                <div class="module-grid">
+                    <div class="module yellow">Yellow Card</div>
+                    <div class="module">Incident & Investigation Management</div>
+                    <div class="module">Risk Management</div>
+                    <div class="module">Project Management</div>
+                    <div class="module">Exception & Deviation</div>
+                    <div class="module">Delegation and Collaboration</div>
+                    <div class="module">Visitor Management</div>
+                    <div class="module">Contractor Safety</div>
+                    <div class="module" id="stakeholder-module">Stakeholder Management</div>
+                    <div class="module gray">Event Management<br><small>Coming soon...</small></div>
+                    <div class="module gray">Asset Management<br><small>Coming soon...</small></div>
+                    <div class="module gray">Vendor Management<br><small>Coming soon...</small></div>
+                    <div class="module gray">Parking & Retrieval System<br><small>Coming soon...</small></div>
+                    <div class="module">Audit Management</div>
+                    <div class="module">Randomised Quiz</div>
+                    <div class="module">Checklist</div>
+                    <div class="module">Best Practices</div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="tip-box">
+                    <strong>S&S TIP OF THE DAY</strong><br>
+                    Stakeholder Engagement
+                    <div class="blue">
+                        Regularly update stakeholder information and maintain clear communication channels.<br>
+                        हितधारक जानकारी को नियमित रूप से अपडेट करें और स्पष्ट संचार चैनल बनाए रखें।
+                    </div>
+                </div>
+
+                <div class="dashboard-map"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stakeholder Management Page -->
+    <div id="stakeholder-page" class="page">
+        <div class="back-button" onclick="showPage('dashboard-page')">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </div>
+        
+        <div class="top-banner">FlexiCore Version 1.0 is currently under development. This is the beta version! For any assistance please refer the help section or use the ticketing tool</div>
+
+        <div class="stakeholder-header">
+            <div class="quick-links">
+                <button>Quick Links ▸</button>
+                <button class="view-sop">View SOP</button>
+                <button>Tutorials ▸</button>
+            </div>
+            <h1>Stakeholder Management</h1>
+            <div class="my-tasks">My Tasks</div>
+        </div>
+
+        <div class="actions">
+            <h2>Actions</h2>
+            <button onclick="showForm('stakeholder-step1')">Step 1 — Initiation / New Stakeholder Form ▸</button>
+            <button onclick="showForm('stakeholder-step2')">Step 2 — Approval Form ▸</button>
+            <button onclick="showForm('stakeholder-step3')">Step 3 — Detailed Stakeholder Profile ▸</button>
+            <button onclick="showForm('stakeholder-step4')">Step 4 — Interaction Logging ▸</button>
+            <button onclick="showForm('stakeholder-step5')">Step 5 — Access Request Form ▸</button>
+            <button onclick="showForm('stakeholder-step6')">Step 6 — Compliance / Audit Review ▸</button>
+            <button onclick="showForm('stakeholder-step7')">Step 7 — Bulk Import ▸</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Stakeholders</h3>
+                <div class="stakeholder-task-stats">
+                    <div>
+                        <div class="number">142</div>
+                        <div>Registered</div>
+                    </div>
+                    <div>
+                        <div class="number">121</div>
+                        <div>Approved</div>
+                    </div>
+                    <div>
+                        <div class="number">21</div>
+                        <div>Pending</div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3>High Impact Stakeholders</h3>
+                <div class="number">38</div>
+            </div>
+            <div class="stat-card">
+                <h3>Recent Interactions</h3>
+                <div class="number">57</div>
+            </div>
+            <div class="stat-card">
+                <h3>Compliance Status</h3>
+                <div class="stakeholder-task-stats">
+                    <div>
+                        <div class="number">94%</div>
+                        <div>Compliant</div>
+                    </div>
+                    <div>
+                        <div class="number">6%</div>
+                        <div>Issues</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Pages -->
+    <div id="form-page" class="page">
+        <div class="back-button" onclick="showPage('stakeholder-page')">
+            <i class="fas fa-arrow-left"></i> Back to Stakeholder Management
+        </div>
+        
+        <div class="form-container">
+            <div class="form-header">
+                <h2 id="form-title">Stakeholder Management</h2>
+                <div class="ihcl-logo-small">IHCL</div>
+            </div>
+
+            <!-- Wizard Progress -->
+            <div class="wizard-progress">
+                <div class="wizard-step" onclick="showForm('stakeholder-step1')">Step 1</div>
+                <div class="wizard-step" onclick="showForm('stakeholder-step2')">Step 2</div>
+                <div class="wizard-step" onclick="showForm('stakeholder-step3')">Step 3</div>
+                <div class="wizard-step" onclick="showForm('stakeholder-step4')">Step 4</div>
+                <div class="wizard-step" onclick="showForm('stakeholder-step5')">Step 5</div>
+                <div class="wizard-step" onclick="showForm('stakeholder-step6')">Step 6</div>
+                <div class="wizard-step" onclick="showForm('stakeholder-step7')">Step 7</div>
+            </div>
+
+            <!-- Step 1 — Initiation / New Stakeholder Form -->
+            <form id="stakeholder-step1-form" class="workflow-form">
+                <div class="duplicate-check">
+                    <i class="fas fa-info-circle"></i> Checking for potential duplicates as you type...
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Basic Information</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="requestedBy" class="form-label">Requested By <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="requestedBy" value="Suprit Patil" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="requestedDate" class="form-label">Requested Date <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="requestedDate" value="2023-11-15 09:30" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stakeholderType" class="form-label">Stakeholder Type <span class="required">*</span></label>
+                            <select class="form-select" id="stakeholderType" required>
+                                <option value="">Select Type</option>
+                                <option value="government">Government</option>
+                                <option value="business">Business</option>
+                                <option value="regulatory">Regulatory</option>
+                                <option value="vendor">Vendor</option>
+                                <option value="emergency">Emergency Services</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="orgName" class="form-label">Organization Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="orgName" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Contact Details</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="designation" class="form-label">Designation / Title</label>
+                            <input type="text" class="form-control" id="designation">
+                        </div>
+                        <div class="form-group">
+                            <label for="primaryEmail" class="form-label">Primary Email</label>
+                            <input type="email" class="form-control" id="primaryEmail">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="primaryPhone" class="form-label">Primary Phone</label>
+                            <input type="tel" class="form-control" id="primaryPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="propertyAffiliation" class="form-label">Property Affiliation / Region</label>
+                            <select class="form-select" id="propertyAffiliation" multiple>
+                                <option value="corporate">Corporate</option>
+                                <option value="mumbai">Mumbai Property</option>
+                                <option value="delhi">Delhi Property</option>
+                                <option value="bangalore">Bangalore Property</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Metadata</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="businessRelevance" class="form-label">Business Relevance <span class="required">*</span></label>
+                            <select class="form-select" id="businessRelevance" required>
+                                <option value="">Select Relevance</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="engagementFrequency" class="form-label">Engagement Frequency</label>
+                            <select class="form-select" id="engagementFrequency">
+                                <option value="">Select Frequency</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="quarterly">Quarterly</option>
+                                <option value="as_needed">As Needed</option>
+                                <option value="annual">Annual</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="notes" class="form-label">Notes / Short Context</label>
+                            <textarea class="form-control" id="notes" rows="3" maxlength="250"></textarea>
+                            <small class="text-muted">250 characters maximum</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-ihcl-outline">Save as Draft</button>
+                    <button type="button" class="btn btn-ihcl" style="margin-left: auto;" onclick="saveFormData('stakeholder-step1')">Submit</button>
+                </div>
+            </form>
+
+            <!-- Step 2 — Approval Form -->
+            <form id="stakeholder-step2-form" class="workflow-form">
+                <div class="section">
+                    <h5 class="form-section-title">Stakeholder Information</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stakeholderId" class="form-label">Stakeholder ID</label>
+                            <input type="text" class="form-control" id="stakeholderId" value="STK-20231115-0042" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="stakeholderName" class="form-label">Stakeholder Name</label>
+                            <input type="text" class="form-control" id="stakeholderName" value="Ministry of Tourism" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Approval Assessment</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="impactLevel" class="form-label">Impact Level <span class="required">*</span></label>
+                            <select class="form-select" id="impactLevel" required>
+                                <option value="">Select Level</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="influenceLevel" class="form-label">Influence Level <span class="required">*</span></label>
+                            <select class="form-select" id="influenceLevel" required>
+                                <option value="">Select Level</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="interestLevel" class="form-label">Interest Level</label>
+                            <select class="form-select" id="interestLevel">
+                                <option value="">Select Level</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="engagementMode" class="form-label">Preferred Mode of Engagement</label>
+                            <select class="form-select" id="engagementMode" multiple>
+                                <option value="email">Email</option>
+                                <option value="call">Call</option>
+                                <option value="onsite">On-site</option>
+                                <option value="liaison">Through Liaison</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accessType" class="form-label">Access Type <span class="required">*</span></label>
+                            <select class="form-select" id="accessType" required>
+                                <option value="">Select Access Type</option>
+                                <option value="public">Public</option>
+                                <option value="restricted">Restricted</option>
+                                <option value="highly_restricted">Highly Restricted</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Approval Decision</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="approvalDecision" class="form-label">Approval Decision <span class="required">*</span></label>
+                            <select class="form-select" id="approvalDecision" required>
+                                <option value="">Select Decision</option>
+                                <option value="approve">Approve</option>
+                                <option value="reject">Reject</option>
+                                <option value="needs_info">Needs More Info</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="approverName" class="form-label">Approver Name</label>
+                            <input type="text" class="form-control" id="approverName" value="Rajesh Kumar" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="approvalRemarks" class="form-label">Approval Remarks</label>
+                            <textarea class="form-control" id="approvalRemarks" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-ihcl-outline">Previous</button>
+                    <button type="button" class="btn btn-ihcl" style="margin-left: auto;" onclick="saveFormData('stakeholder-step2')">Submit Approval</button>
+                </div>
+            </form>
+
+            <!-- Step 3 — Detailed Stakeholder Profile -->
+            <form id="stakeholder-step3-form" class="workflow-form">
+                <div class="section">
+                    <h5 class="form-section-title">Stakeholder Details</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stakeholderId3" class="form-label">Stakeholder ID</label>
+                            <input type="text" class="form-control" id="stakeholderId3" value="STK-20231115-0042" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="fullName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="organization3" class="form-label">Organization <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="organization3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="designation3" class="form-label">Designation</label>
+                            <input type="text" class="form-control" id="designation3">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Contact Information</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="primaryEmail3" class="form-label">Primary Email</label>
+                            <input type="email" class="form-control" id="primaryEmail3">
+                        </div>
+                        <div class="form-group">
+                            <label for="altEmail" class="form-label">Alternate Email</label>
+                            <input type="email" class="form-control" id="altEmail">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="primaryPhone3" class="form-label">Primary Phone</label>
+                            <input type="tel" class="form-control" id="primaryPhone3">
+                        </div>
+                        <div class="form-group">
+                            <label for="altPhone" class="form-label">Alternate Phone</label>
+                            <input type="tel" class="form-control" id="altPhone">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="officeAddress" class="form-label">Office Address</label>
+                            <textarea class="form-control" id="officeAddress" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Categorization</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category" class="form-label">Category <span class="required">*</span></label>
+                            <select class="form-select" id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="government">Government</option>
+                                <option value="regulator">Regulator</option>
+                                <option value="vendor">Vendor</option>
+                                <option value="emergency">Emergency Services</option>
+                                <option value="business">Business</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="engagementTags" class="form-label">Engagement Tags</label>
+                            <select class="form-select" id="engagementTags" multiple>
+                                <option value="crisis">Crisis Response</option>
+                                <option value="compliance">Compliance</option>
+                                <option value="business_dev">Business Development</option>
+                                <option value="vendor_mgmt">Vendor Management</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="propertiesLinked" class="form-label">Properties Linked</label>
+                            <select class="form-select" id="propertiesLinked" multiple>
+                                <option value="corporate">Corporate</option>
+                                <option value="mumbai">Mumbai Property</option>
+                                <option value="delhi">Delhi Property</option>
+                                <option value="bangalore">Bangalore Property</option>
+                                <option value="chennai">Chennai Property</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="verificationStatus" class="form-label">Verification Status</label>
+                            <select class="form-select" id="verificationStatus">
+                                <option value="verified">Verified</option>
+                                <option value="pending">Pending</option>
+                                <option value="needs_update">Needs Update</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="verificationDate" class="form-label">Verification Date</label>
+                            <input type="date" class="form-control" id="verificationDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactExpiry" class="form-label">Contact Expiry Date</label>
+                            <input type="date" class="form-control" id="contactExpiry">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Document Attachments</h5>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="documentUpload" class="form-label">Upload Documents (MOU, ID proofs, etc.)</label>
+                            <div class="file-upload" id="documentUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <small class="text-muted">PDF, JPEG, PNG (Max 5MB each)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-ihcl-outline">Previous</button>
+                    <button type="button" class="btn btn-ihcl" style="margin-left: auto;" onclick="saveFormData('stakeholder-step3')">Save Profile</button>
+                </div>
+            </form>
+
+            <!-- Step 4 — Interaction Logging & Follow-Up Form -->
+            <form id="stakeholder-step4-form" class="workflow-form">
+                <div class="section">
+                    <h5 class="form-section-title">Interaction Details</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="interactionStakeholder" class="form-label">Stakeholder <span class="required">*</span></label>
+                            <select class="form-select" id="interactionStakeholder" required>
+                                <option value="">Select Stakeholder</option>
+                                <option value="stk1">Ministry of Tourism</option>
+                                <option value="stk2">Fire Safety Department</option>
+                                <option value="stk3">Health Inspectorate</option>
+                                <option value="stk4">Local Municipal Corporation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="interactionType" class="form-label">Interaction Type <span class="required">*</span></label>
+                            <select class="form-select" id="interactionType" required>
+                                <option value="">Select Type</option>
+                                <option value="meeting">Meeting</option>
+                                <option value="call">Call</option>
+                                <option value="email">Email</option>
+                                <option value="site_visit">Site Visit</option>
+                                <option value="crisis">Crisis Response</option>
+                                <option value="conference">Conference</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="interactionDate" class="form-label">Date & Time <span class="required">*</span></label>
+                            <input type="datetime-local" class="form-control" id="interactionDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interactionLocation" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="interactionLocation">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="participants" class="form-label">Participants (IHCL + External)</label>
+                            <textarea class="form-control" id="participants" rows="2" placeholder="Enter participant names"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="discussionSummary" class="form-label">Discussion Summary <span class="required">*</span></label>
+                            <textarea class="form-control" id="discussionSummary" rows="4" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="interactionTags" class="form-label">Tags / Link to Initiative</label>
+                            <select class="form-select" id="interactionTags">
+                                <option value="">Select Tag</option>
+                                <option value="risk_mitigation">Risk Mitigation</option>
+                                <option value="compliance">Compliance</option>
+                                <option value="business_dev">Business Development</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="confidentialityFlag" class="form-label">Confidentiality</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="confidentialityFlag">
+                                <label class="form-check-label" for="confidentialityFlag">Mark as Sensitive</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Follow-Up Actions</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="actionTitle" class="form-label">Action Title <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="actionTitle">
+                        </div>
+                        <div class="form-group">
+                            <label for="actionAssignee" class="form-label">Assignee</label>
+                            <select class="form-select" id="actionAssignee">
+                                <option value="">Select Assignee</option>
+                                <option value="user1">Rajesh Kumar</option>
+                                <option value="user2">Priya Sharma</option>
+                                <option value="user3">Amit Patel</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="actionDueDate" class="form-label">Due Date</label>
+                            <input type="date" class="form-control" id="actionDueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="actionPriority" class="form-label">Priority</label>
+                            <select class="form-select" id="actionPriority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <button type="button" class="btn btn-ihcl-outline">Add Another Action</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Attachments</h5>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <div class="file-upload" id="interactionAttachment">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload minutes, photos, reports</p>
+                                <small class="text-muted">PDF, JPEG, PNG, DOCX (Max 10MB each)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-ihcl-outline">Previous</button>
+                    <button type="button" class="btn btn-ihcl" style="margin-left: auto;" onclick="saveFormData('stakeholder-step4')">Log Interaction</button>
+                </div>
+            </form>
+
+            <!-- Step 5 — Access Request / Just-In-Time (JIT) Access Form -->
+            <form id="stakeholder-step5-form" class="workflow-form">
+                <div class="section">
+                    <h5 class="form-section-title">Access Request Details</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="requesterName" class="form-label">Requester <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="requesterName" value="Suprit Patil" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="requestedUser" class="form-label">Requested For (User) <span class="required">*</span></label>
+                            <select class="form-select" id="requestedUser" required>
+                                <option value="">Select User</option>
+                                <option value="user1">Rajesh Kumar</option>
+                                <option value="user2">Priya Sharma</option>
+                                <option value="user3">Amit Patel</option>
+                                <option value="user4">External Consultant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stakeholdersNeeded" class="form-label">Stakeholder Record(s) Needed <span class="required">*</span></label>
+                            <select class="form-select" id="stakeholdersNeeded" multiple required>
+                                <option value="stk1">Ministry of Tourism</option>
+                                <option value="stk2">Fire Safety Department</option>
+                                <option value="stk3">Health Inspectorate</option>
+                                <option value="stk4">Local Municipal Corporation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="accessType5" class="form-label">Access Type <span class="required">*</span></label>
+                            <select class="form-select" id="accessType5" required>
+                                <option value="">Select Access Type</option>
+                                <option value="view">View</option>
+                                <option value="edit">Edit</option>
+                                <option value="export">Export</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="accessJustification" class="form-label">Reason / Justification <span class="required">*</span></label>
+                            <textarea class="form-control" id="accessJustification" rows="3" required></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Access Duration</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accessDuration" class="form-label">Duration <span class="required">*</span></label>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 1;">
+                                    <input type="number" class="form-control" id="accessDuration" min="1" required>
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <select class="form-select" id="durationUnit" required>
+                                        <option value="hours">Hours</option>
+                                        <option value="days">Days</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="startDateTime" class="form-label">Start Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="startDateTime">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="endDateTime" class="form-label">End Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="endDateTime" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="approver" class="form-label">Approver</label>
+                            <input type="text" class="form-control" id="approver" value="Corporate S&S" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-ihcl-outline">Previous</button>
+                    <button type="button" class="btn btn-ihcl" style="margin-left: auto;" onclick="saveFormData('stakeholder-step5')">Submit Request</button>
+                </div>
+            </form>
+
+            <!-- Step 6 — Compliance / Audit Review Form -->
+            <form id="stakeholder-step6-form" class="workflow-form">
+                <div class="section">
+                    <h5 class="form-section-title">Record Under Review</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recordType" class="form-label">Record Type <span class="required">*</span></label>
+                            <select class="form-select" id="recordType" required>
+                                <option value="">Select Type</option>
+                                <option value="stakeholder">Stakeholder Record</option>
+                                <option value="interaction">Interaction Record</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="recordId" class="form-label">Record ID <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="recordId" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Compliance Checklist</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="dataStored">
+                                <label class="form-check-label" for="dataStored">Data stored properly</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="approvalsRecorded">
+                                <label class="form-check-label" for="approvalsRecorded">Approvals recorded</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="attachmentsPresent">
+                                <label class="form-check-label" for="attachmentsPresent">Attachments present</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rbacCorrect">
+                                <label class="form-check-label" for="rbacCorrect">RBAC correct</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Risk Assessment</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="riskClassification" class="form-label">Risk Classification</label>
+                            <select class="form-select" id="riskClassification">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="findings" class="form-label">Findings / Observations</label>
+                            <textarea class="form-control" id="findings" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Remediation Actions</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="remediationAction" class="form-label">Action Title</label>
+                            <input type="text" class="form-control" id="remediationAction">
+                        </div>
+                        <div class="form-group">
+                            <label for="remediationAssignee" class="form-label">Assignee</label>
+                            <select class="form-select" id="remediationAssignee">
+                                <option value="">Select Assignee</option>
+                                <option value="user1">Rajesh Kumar</option>
+                                <option value="user2">Priya Sharma</option>
+                                <option value="user3">Amit Patel</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="remediationDueDate" class="form-label">Due Date</label>
+                            <input type="date" class="form-control" id="remediationDueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="remediationPriority" class="form-label">Priority</label>
+                            <select class="form-select" id="remediationPriority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Final Assessment</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="finalStatus" class="form-label">Final Status <span class="required">*</span></label>
+                            <select class="form-select" id="finalStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="approved">Approved</option>
+                                <option value="needs_remediation">Needs Remediation</option>
+                                <option value="escalate">Escalate</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <button type="button" class="btn btn-ihcl-outline">
+                                <i class="fas fa-file-pdf"></i> Export Audit Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-ihcl-outline">Previous</button>
+                    <button type="button" class="btn btn-ihcl" style="margin-left: auto;" onclick="saveFormData('stakeholder-step6')">Submit Review</button>
+                </div>
+            </form>
+
+            <!-- Step 7 — Bulk Import / Data Verification Form -->
+            <form id="stakeholder-step7-form" class="workflow-form">
+                <div class="section">
+                    <h5 class="form-section-title">File Upload</h5>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <label for="fileUpload" class="form-label">Upload File <span class="required">*</span></label>
+                            <div class="file-upload" id="fileUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload CSV or Excel file</p>
+                                <small class="text-muted">CSV, XLS, XLSX (Max 10MB)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <button type="button" class="btn btn-ihcl-outline">
+                                <i class="fas fa-download"></i> Download Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Import Settings</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duplicateResolution" class="form-label">Duplicate Resolution Rule <span class="required">*</span></label>
+                            <select class="form-select" id="duplicateResolution" required>
+                                <option value="skip">Skip duplicates</option>
+                                <option value="merge">Merge</option>
+                                <option value="create_new">Create new with suffix</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="importSchedule" class="form-label">Schedule Import</label>
+                            <select class="form-select" id="importSchedule">
+                                <option value="now">Now</option>
+                                <option value="later">Later</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row" id="scheduleDateTimeContainer" style="display: none;">
+                        <div class="form-group">
+                            <label for="scheduleDateTime" class="form-label">Schedule Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="scheduleDateTime">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="dryRun">
+                                <label class="form-check-label" for="dryRun">Run Dry-Run (simulate import with report)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Field Mapping</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mapFirstName" class="form-label">First Name Field</label>
+                            <select class="form-select" id="mapFirstName">
+                                <option value="col1">Column 1</option>
+                                <option value="col2">Column 2</option>
+                                <option value="col3">Column 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mapLastName" class="form-label">Last Name Field</label>
+                            <select class="form-select" id="mapLastName">
+                                <option value="col1">Column 1</option>
+                                <option value="col2">Column 2</option>
+                                <option value="col3">Column 3</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mapEmail" class="form-label">Email Field</label>
+                            <select class="form-select" id="mapEmail">
+                                <option value="col1">Column 1</option>
+                                <option value="col2">Column 2</option>
+                                <option value="col3">Column 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mapPhone" class="form-label">Phone Field</label>
+                            <select class="form-select" id="mapPhone">
+                                <option value="col1">Column 1</option>
+                                <option value="col2">Column 2</option>
+                                <option value="col3">Column 3</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h5 class="form-section-title">Data Preview</h5>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1 1 100%;">
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 4px;">
+                                <p class="text-center">Preview will appear here after file upload</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-ihcl-outline">Previous</button>
+                    <button type="button" class="btn btn-ihcl" style="margin-left: auto;" onclick="saveFormData('stakeholder-step7')">Start Import</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Store form data
+        let formData = {};
+        let currentForm = '';
+        
+        // Page navigation functions
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            document.getElementById(pageId).classList.add('active-page');
+        }
+        
+        function showForm(formType) {
+            // Hide all forms first
+            document.querySelectorAll('.workflow-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            // Reset wizard progress
+            document.querySelectorAll('.wizard-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show the selected form
+            const formElement = document.getElementById(formType + '-form');
+            if (formElement) {
+                formElement.classList.add('active');
+            } else {
+                console.error('Form not found: ', formType + '-form');
+                return;
+            }
+            
+            // Activate the corresponding wizard step
+            const stepIndex = parseInt(formType.split('-')[2]) - 1;
+            const wizardSteps = document.querySelectorAll('.wizard-step');
+            if (wizardSteps[stepIndex]) {
+                wizardSteps[stepIndex].classList.add('active');
+            }
+            
+            // Set form title based on form type
+            const formTitles = {
+                'stakeholder-step1': 'Step 1 — Initiation / New Stakeholder Form',
+                'stakeholder-step2': 'Step 2 — Approval Form',
+                'stakeholder-step3': 'Step 3 — Detailed Stakeholder Profile',
+                'stakeholder-step4': 'Step 4 — Interaction Logging & Follow-Up',
+                'stakeholder-step5': 'Step 5 — Access Request Form',
+                'stakeholder-step6': 'Step 6 — Compliance / Audit Review',
+                'stakeholder-step7': 'Step 7 — Bulk Import / Data Verification'
+            };
+            
+            document.getElementById('form-title').textContent = formTitles[formType] || 'Stakeholder Management';
+            currentForm = formType;
+            
+            // Pre-fill form data if available
+            prefillFormData(formType);
+            
+            // Show the form page
+            showPage('form-page');
+        }
+        
+        // Save form data function
+        function saveFormData(formType) {
+            // Get all input elements in the current form
+            const form = document.getElementById(formType + '-form');
+            if (!form) return;
+            
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            // Store data
+            inputs.forEach(input => {
+                if (input.id) {
+                    formData[input.id] = input.value;
+                }
+            });
+            
+            // Show success message and navigate to next form
+            alert('Form data saved successfully!');
+            
+            // Determine next form based on current form
+            const formSequence = [
+                'stakeholder-step1', 'stakeholder-step2', 'stakeholder-step3', 
+                'stakeholder-step4', 'stakeholder-step5', 'stakeholder-step6', 'stakeholder-step7'
+            ];
+            
+            const currentIndex = formSequence.indexOf(formType);
+            if (currentIndex < formSequence.length - 1) {
+                showForm(formSequence[currentIndex + 1]);
+            } else {
+                alert('Stakeholder Management workflow completed!');
+                showPage('stakeholder-page');
+            }
+        }
+        
+        // Pre-fill form data function
+        function prefillFormData(formType) {
+            const form = document.getElementById(formType + '-form');
+            if (!form) return;
+            
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                if (input.id && formData[input.id] !== undefined) {
+                    input.value = formData[input.id];
+                }
+            });
+        }
+        
+        // Login functionality
+        document.getElementById('login-btn').addEventListener('click', function() {
+            showPage('dashboard-page');
+        });
+        
+        // Stakeholder Management module click
+        document.getElementById('stakeholder-module').addEventListener('click', function() {
+            showPage('stakeholder-page');
+        });
+        
+        // Password toggle function
+        function togglePassword() {
+            const pass = document.getElementById("password");
+            if (pass) {
+                pass.type = pass.type === "password" ? "text" : "password";
+            }
+        }
+        
+        // Schedule import date/time toggle
+        const importSchedule = document.getElementById('importSchedule');
+        if (importSchedule) {
+            importSchedule.addEventListener('change', function() {
+                const scheduleContainer = document.getElementById('scheduleDateTimeContainer');
+                if (scheduleContainer) {
+                    if (this.value === 'later') {
+                        scheduleContainer.style.display = 'flex';
+                    } else {
+                        scheduleContainer.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        // Calculate end date/time based on duration
+        const accessDuration = document.getElementById('accessDuration');
+        const durationUnit = document.getElementById('durationUnit');
+        const startDateTime = document.getElementById('startDateTime');
+        
+        if (accessDuration) accessDuration.addEventListener('change', calculateEndDateTime);
+        if (durationUnit) durationUnit.addEventListener('change', calculateEndDateTime);
+        if (startDateTime) startDateTime.addEventListener('change', calculateEndDateTime);
+        
+        function calculateEndDateTime() {
+            const duration = document.getElementById('accessDuration');
+            const unit = document.getElementById('durationUnit');
+            const startDateTime = document.getElementById('startDateTime');
+            const endDateTime = document.getElementById('endDateTime');
+            
+            if (duration && unit && startDateTime && endDateTime) {
+                const durationValue = duration.value;
+                const unitValue = unit.value;
+                const startDateTimeValue = startDateTime.value;
+                
+                if (durationValue && startDateTimeValue) {
+                    const startDate = new Date(startDateTimeValue);
+                    let endDate;
+                    
+                    if (unitValue === 'hours') {
+                        endDate = new Date(startDate.getTime() + durationValue * 60 * 60 * 1000);
+                    } else {
+                        endDate = new Date(startDate.getTime() + durationValue * 24 * 60 * 60 * 1000);
+                    }
+                    
+                    endDateTime.value = endDate.toISOString().slice(0, 16);
+                }
+            }
+        }
+
+        // Initialize the first form as active when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make sure all forms are hidden initially
+            document.querySelectorAll('.workflow-form').forEach(form => {
+                form.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
